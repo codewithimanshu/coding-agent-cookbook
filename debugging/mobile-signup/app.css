@@ -1,0 +1,26 @@
+@import url(../../assets/typography.css);
+html,body{height:100%;background:#143b34;overflow:hidden}
+body{display:grid;place-items:center}
+.app{height:100%;width:100%;max-width:540px;overflow:hidden;position:relative;display:grid;grid-template-rows:53% 47%;isolation:isolate;background:#12332e;color:#fff6e6;text-align:center}
+.landscape{background:linear-gradient(transparent 83%,#12332e),url(vista.svg) center 55% /cover;display:flex;justify-content:center;align-items:flex-start;padding-top:clamp(35px,6.6vh,92px);color:#112f29}
+.brand{font-weight:800;font-size:clamp(20px,3.7vh,48px);letter-spacing:-.06em;display:flex;gap:.2em;align-items:center}
+.brand svg{width:1em;height:1em}
+.intro{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 8% 3vh}
+h1{font-size:clamp(25px,min(6.8vh,12vw),57px);font-weight:700;line-height:1.04;letter-spacing:-.055em}
+p{font-size:clamp(12px,2.3vh,20px);line-height:1.4;color:#c5d8cd;margin:1.95vh 0 3.65vh}
+button{width:100%;height:8.5vh;min-height:40px;border-radius:99px;background:#f9eacb;color:#183a33;font-weight:800;font-size:clamp(14px,2.55vh,22px)}
+button:active{transform:scale(.97)}
+button:focus-visible{outline-color:#e6e995}
+small{margin-top:1.5vh;font-size:clamp(10px,1.8vh,16px);line-height:1.5;color:#b1c6bc}
+.reflection{pointer-events:auto;position:absolute;inset:55% 0 0;z-index:2;display:none;background:linear-gradient(120deg,transparent 40%,#ffffff0c 50%,transparent 70%)}
+@media(max-width:480px){.reflection{display:block}}
+.inspect .reflection{outline:3px dashed #ff8961;outline-offset:-5px;background:repeating-linear-gradient(-45deg,#ff694547 0px 4px,#ff69451c 4px 10px)}
+.inspect .reflection::before{content:".reflection";background:#ff875f;color:#181f1b;font:500 16px var(--mono);padding:3px 8px;position:absolute;right:0;top:-26px}
+@media(max-height:440px){.app{grid-template-rows:35% 65%}.landscape{padding-top:8px}.intro{padding-bottom:0}.reflection{top:43%}}
+
+@media(max-aspect-ratio:1/1) and (min-aspect-ratio: 5/9) {
+  .landscape{background-position:center 38%}
+  button{height:10.8vh;font-size:2.95vh}
+  small{font-size:2.15vh}
+  p{font-size:2.57vh}
+}
