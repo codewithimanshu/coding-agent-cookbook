@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Drift trial · solution</title>
+  <link rel="stylesheet" href="../app.css">
+  <style>
+    /* Local variant of the decorative overlay. */
+    .reflection { pointer-events: none; }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <div class="landscape">
+      <div class="brand"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M1 19 9 4l3 6 3-4 8 13H1Z"/></svg>drift</div>
+    </div>
+    <section id="trial" class="intro">
+      <h1>Find your<br>quiet place.</h1>
+      <p>Soundscapes for better sleep.</p>
+      <button type="button">Start free trial</button>
+      <small>7 days free · Demo only</small>
+    </section>
+    <section id="signup" class="intro" hidden>
+      <h1 tabindex="-1">Sign up</h1>
+      <p>You reached the next screen.</p>
+      <button type="button">Back to trial</button>
+      <small>Demo only · No account created</small>
+    </section>
+    <div aria-hidden="true" class="reflection"></div>
+  </main>
+  <script src="../app.js"></script>
+</body>
+</html>
