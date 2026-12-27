@@ -1,0 +1,11 @@
+{
+  "devDependencies": {
+    "playwright": "1.58.2"
+  },
+  "name": "coding-agent-cookbook",
+  "scripts": {
+    "test": "node debugging/mobile-signup/tests/verify.mjs",
+    "practice": "node debugging/mobile-signup/tests/verify.mjs --practice",
+    "lesson": "node debugging/mobile-signup/tests/lesson.mjs"
+  }
+}

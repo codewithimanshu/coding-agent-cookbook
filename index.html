@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f6f3eb">
+  <title>The button that won’t click · Coding Agent Cookbook</title>
+  <link rel="stylesheet" href="assets/typography.css">
+  <link rel="stylesheet" href="assets/studio.css">
+</head>
+<body>
+  <header class="bar">
+    <a href="https://github.com/codewithimanshu" class="brand">
+      <svg viewBox="0 0 44 32" width="44" height="32" fill="currentColor" aria-label="HK"><path d="M3 2h7v11h8V2h7v28h-7V19h-8v11H3zM25 16 34 2h8l-10 14 10 14h-8z"/></svg>
+      <span>Coding Agent Cookbook</span>
+    </a>
+    <nav aria-label="Page"><a href="#lesson">Walkthrough</a><a href="#prompts">Agent prompts</a><a href="#tests">Tests</a></nav>
+    <a class="handle" aria-label="Himanshu’s GitHub profile" href="https://github.com/codewithimanshu">@codewithimanshu <span>↗</span></a>
+  </header>
+  <main>
+    <article class="hero" aria-labelledby="title">
+      <div class="title">
+        <div class="kicker"><i></i>Recipe 01 <em>/</em> Debugging</div>
+        <h1 id="title">The button<br>that won’t<br> click<span>.</span></h1>
+        <p>It works on desktop. It looks perfect on mobile. Tap <b>Start free trial</b> on the phone to find out what’s going wrong.</p>
+      </div>
+      <div class="lab" id="lab">
+        <div class="field">
+          <div class="tools">
+            <span class="type"><i></i>Live preview</span>
+            <div class="sizes" role="group" aria-label="Phone width in pixels">
+              <button type="button" data-size="360" aria-pressed="false">360</button>
+              <button type="button" data-size="390" aria-pressed="true">390</button>
+              <button type="button" data-size="430" aria-pressed="false">430</button>
+            </div>
+          </div>
+          <div class="rig">
+            <div class="phone">
+              <div class="screen">
+                <iframe id="app" width="390" height="780" title="Drift trial app" src="debugging/mobile-signup/starter/index.html"></iframe>
+              </div>
+            </div>
+          </div>
+          <div class="readout">
+            <span class="type" id="version">01 / Starter</span>
+            <button type="button" id="reset"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4v6h6M4 10a8 8 0 1 1 1 6"/></svg> Reset</button>
+          </div>
+        </div>
+      </div>
+      <div class="actions">
+        <div class="buttons">
+          <button type="button" class="pill inspect" aria-pressed="false" id="inspect">
+            <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linejoin="round"><path d="M1 7l11-5 11 5-11 5L1 7zm0 5 11 5 11-5M1 17l11 5 11-5"/></svg>
+            <span>Reveal overlay</span>
+          </button>
+          <button type="button" class="pill fix" id="patch"><span>Apply fix</span><svg width="18" height="18" viewBox="0 0 20 20" stroke="currentColor" fill="none" stroke-width="2" aria-hidden="true"><path d="M2 10h15m-7-7 7 7-7 7"/></svg></button>
+        </div>
+        <div class="feedback" role="status">
+          <i></i><span id="feedback">Waiting for a tap on the phone.</span>
+        </div>
+      </div>
+    </article>
+
+    <section class="lesson" id="lesson" aria-labelledby="walk">
+      <div class="marker">01 <i></i> Walkthrough</div>
+      <div class="body">
+        <h2 id="walk">What caught the tap?</h2>
+        <p>At 480 pixels and below, a transparent layer adds a reflection to the screen. It sits above the button. A tap lands on that reflection, so the browser never sends it to the button.</p>
+        <p>Toggle <b>Reveal overlay</b>. Try the trial button again, then apply the fix. With the overlay still visible, the next tap should open <b>Sign up</b>.</p>
+        <div class="code patch">
+          <div class="caption">CSS <span>One declaration changed</span></div>
+          <pre><code>.reflection {
+<span class="remove">−   pointer-events: auto;</span>
+<span class="add">+   pointer-events: none;</span>
+}</code></pre>
+        </div>
+        <p>The reflection stays visible and ignores pointer input. Only use this on decoration. Interactive controls still need to receive taps.</p>
+        <div class="links">
+          <a href="debugging/mobile-signup/starter/index.html" target="_blank" rel="noopener">Open starter ↗</a>
+          <a href="debugging/mobile-signup/solution/index.html" target="_blank" rel="noopener">Open solution ↗</a>
+        </div>
+      </div>
+    </section>
+    <section class="lesson" id="prompts" aria-labelledby="prompt-title">
+      <div class="marker">02 <i></i> Agent prompts</div>
+      <div class="body">
+        <h2 id="prompt-title">Give your agent the bug.</h2>
+        <p>Make a working copy of the starter folder alongside the solution. Give Codex or Claude Code access to this local project and a browser, then work through these two steps.</p>
+        <div class="brief">
+          <div class="caption">01 / Diagnose<button class="copy" type="button">Copy</button></div>
+          <p>Open debugging/mobile-signup/practice/index.html at 360, 390, 430 and 1280 pixels wide. Use a real tap on the three mobile viewports and a mouse on desktop. Which element receives input at the center of Start free trial? Compare that with pressing Enter on the focused button. Explain the difference and show the evidence before changing anything. Leave the reference solution closed.</p>
+        </div>
+        <div class="brief">
+          <div class="caption">02 / Repair and verify<button class="copy" type="button">Copy</button></div>
+          <p>Change only the CSS in practice/index.html. Preserve the reflection, button text and desktop layout. Repeat the checks without forced clicks. For every viewport, verify that Sign up becomes visible and the URL ends in #signup. Report any checks you could not run. Show me the smallest diff that fixed the bug.</p>
+        </div>
+      </div>
+    </section>
+    <section class="lesson" id="tests" aria-labelledby="test-title">
+      <div class="marker">03 <i></i> Tests</div>
+      <div class="body">
+        <h2 id="test-title">Prove the fix.</h2>
+        <p>Use Node.js 22 or 24 and run these commands from the cookbook root. The first setup downloads Playwright and its Chromium browser. The demo itself runs offline.</p>
+        <div class="code">
+          <div class="caption">Terminal<button class="copy" type="button">Copy</button></div>
+          <pre><code>npm ci
+npx playwright install chromium
+npm test</code></pre>
+        </div>
+        <p>The check compares the starter with the solution. It passes only when the bug reproduces on mobile and the fix restores the full signup route.</p>
+        <table>
+          <caption>Expected outcomes</caption>
+          <thead><tr><th>Width</th><th>Input</th><th>Starter</th><th>Solution</th></tr></thead>
+          <tbody>
+            <tr><td>360 px</td><td>Tap</td><td>Blocked</td><td>Opens</td></tr>
+            <tr><td>390 px</td><td>Tap</td><td>Blocked</td><td>Opens</td></tr>
+            <tr><td>430 px</td><td>Tap</td><td>Blocked</td><td>Opens</td></tr>
+            <tr><td>1280 px</td><td>Click</td><td>Opens</td><td>Opens</td></tr>
+          </tbody>
+        </table>
+        <details><summary>How do I test my own fix?</summary><p>Duplicate the starter folder as <code>practice</code> in the same directory. Edit the copy and run <code>npm run practice</code>. That command expects the trial to open at every width.</p></details>
+        <details><summary>Why does the starter work in a new tab?</summary><p>Desktop is a control case. Open the starter at 480 pixels wide or less. The embedded phone always uses a mobile viewport.</p></details>
+        <details><summary>How do I contribute a recipe?</summary><p>Include a small starter, a working solution, the steps to reproduce the problem and an automated check that distinguishes the two. Keep examples offline and use fictional data.</p></details>
+      </div>
+    </section>
+  </main>
+  <footer><a class="brand" href="https://github.com/codewithimanshu">Himanshu Kumar</a><nav aria-label="Connect"><a href="https://github.com/codewithimanshu">GitHub</a><a href="https://www.linkedin.com/in/codewithimanshu">LinkedIn</a><a href="https://instagram.com/codewithimanshu">Instagram</a><a href="https://x.com/codewithimanshu">X</a></nav></footer>
+  <script src="assets/studio.js"></script>
+</body>
+</html>
